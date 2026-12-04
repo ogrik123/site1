@@ -21,3 +21,17 @@ a{
    text-decoration: none;
    color: #2196F3;
 }
+.buttons{
+text-align: right;
+margin-right:50px;
+}
+.btn{
+color:gray;
+text-decoration:none;
+margin-right:15px;
+}
+
+.author{
+color:gray;
+text-align:right;
+}

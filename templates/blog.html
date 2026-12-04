@@ -6,12 +6,23 @@
     <link rel="stylesheet" href ="static/style2.css">
 </head>
 <body>
-    <h1>My blog</h1>
-    <div class="blog">
-        <div class="card">
-            <h2><a href="http://127.0.0.1:5000/minecraft/">мой 1 пост</a></h2>
-            <p>это просто мой первый пост</p>
-        </div>
+<!--<h1>{{title}}</h1>-->
+<!--<p>{{content}}</p>-->
+<!--    <h1>My blog</h1>-->
+<!--    <div class="blog">-->
+<!--        <div class="card">-->
+<!--            <h2><a href="http://127.0.0.1:5000/minecraft/">мой 1 пост</a></h2>-->
+<!--            <p>это просто мой первый пост</p>-->
+<!--        </div>-->
+<!--    </div>-->
+    <div class ="blog">
+        {% for post in posts %}
+            <div class="card">
+                <h2><a href="">{{post.title}}</a></h2>
+                <p>Дата:{{post.date}}</p>
+                <p>{{post.content}}</p>
+            </div>
+        {% endfor %}
     </div>
 </body>
 </html>
