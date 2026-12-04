@@ -25,6 +25,9 @@
                 </h2>
                 <p>{{post.content}}</p>
                 <p class="author">By: {{post.username}}</p>
+                {% if current_user.is_authenticated%}
+                    <button onclick="location.href='{{url_for('like_post',post_id=post.id)}}'">like</button>
+                {% endif %}
             </div>
         {% endfor %}
     </div>

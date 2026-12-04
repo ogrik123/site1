@@ -233,9 +233,29 @@ def delete_post(post_id):
     else:
         return redirect(url_for('blog2'))
 
+def user_is_liking(user_id,post_id):
+    like = cursor.execute("SELECT * FROM `like` WHERE user_id = %s AND post_id = %s",(user_id,post_id))
+    like = cursor.fetchone()
+    return bool(like)
+
+@app.route("/like/<int:post_id>")
+@login_required
+def like_post(post_id):
+    post = cursor.execute("SELECT * FROM `post` WHERE id = %s",(post_id,))
+    post = cursor.fetchone()
+    if post:
+        if user_is_liking(current_user.id,post_id):
+            cursor.execute("SELECT * FROM `like` WHERE user_id = %s AND post_id = %s",(current_user.id,post_id))
+            connection.commit()
+            print("you unliked this post")
+        else:
+            cursor.execute("INSERT INTO `like` (user_id,post_id) VALUES(%s,%s)",(current_user.id,post_id))
+            connection.commit()
+            print("you liked this post")
+        return redirect(url_for("blog2"))
+    return "post not found", 404
+
 print("USER_LOADER FINAL:", login_manager._user_callback)
-
-
 if __name__ == "__main__":
     app.run()
 
